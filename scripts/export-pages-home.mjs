@@ -23,7 +23,7 @@ const page = (await response.text())
   .replace(/\b(href|src)="(\/(?!\/)[^"]*)"/g, (attribute, name, url) => {
     if (url === "/") return name + '="./"';
     if (/^\/assets\/[a-z0-9_.-]+[.](?:css|jpg|jpeg|png|webp|woff2?)$/i.test(url) ||
-        /^\/branding\/[a-z0-9_.-]+[.](?:png|ico|webp)$/i.test(url) || url === "/favicon.ico" || url === "/apple-touch-icon.png") {
+        /^\/branding\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+[.](?:png|ico|webp)$/i.test(url) || url === "/favicon.ico" || url === "/apple-touch-icon.png") {
       assets.add(url);
       return name + '=".' + url + '"';
     }
